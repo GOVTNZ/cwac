@@ -4,7 +4,7 @@ This plugin returns basic page information.
 """
 
 import urllib.parse
-from typing import Any, TypedDict, Unpack
+from typing import Any, ReadOnly, TypedDict, Unpack
 
 from config import Config, SiteData
 from src.browser import Browser
@@ -13,9 +13,9 @@ from src.browser import Browser
 class AuditKwargs(TypedDict, closed=True):
   """Arguments that get passed to all audits."""
 
-  site_data: SiteData
-  audit_id: str
-  page_id: str
+  site_data: ReadOnly[SiteData]
+  audit_id: ReadOnly[str]
+  page_id: ReadOnly[str]
 
 
 class DefaultAudit:

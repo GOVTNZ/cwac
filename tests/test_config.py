@@ -608,18 +608,19 @@ class TestUrlLoading:
 
     config = Config('config_default.json')
 
-    assert config.audit_subjects == [
+    expected: list[SiteData] = [
       {
-        'url': 'https://www.xn--morilandcourt-wqb.govt.nz/mi',
+        'url': normalized_url('https://www.xn--morilandcourt-wqb.govt.nz/mi'),
         'supports_head': True,
         'columns': {'url': 'https://www.xn--morilandcourt-wqb.govt.nz/mi'},
       },
       {
-        'url': 'https://www.xn--tekhuikaumtua-yqbh.govt.nz/',
+        'url': normalized_url('https://www.xn--tekhuikaumtua-yqbh.govt.nz/'),
         'supports_head': True,
         'columns': {'url': 'https://www.xn--tekhuikaumtua-yqbh.govt.nz/'},
       },
     ]
+    assert config.audit_subjects == expected
     assert config.url_lookup == {'www.xn--morilandcourt-wqb.govt.nz', 'www.xn--tekhuikaumtua-yqbh.govt.nz'}
 
   def test_invalid_urls_are_skipped(self, fs: FakeFilesystem) -> None:
@@ -642,9 +643,10 @@ class TestUrlLoading:
 
     config = Config('config_default.json')
 
-    assert config.audit_subjects == [
-      {'url': 'https://valid.com/', 'supports_head': True, 'columns': {'url': 'https://valid.com/'}},
+    expected: list[SiteData] = [
+      {'url': normalized_url('https://valid.com/'), 'supports_head': True, 'columns': {'url': 'https://valid.com/'}},
     ]
+    assert config.audit_subjects == expected
 
   def test_unsupported_schemes_are_skipped(self, fs: FakeFilesystem) -> None:
     """Skips urls that have an unsupported or missing scheme."""
@@ -669,10 +671,11 @@ class TestUrlLoading:
 
     config = Config('config_default.json')
 
-    assert config.audit_subjects == [
-      {'url': 'https://valid.com/', 'supports_head': True, 'columns': {'url': 'https://valid.com/'}},
-      {'url': 'http://valid.net/', 'supports_head': True, 'columns': {'url': 'http://valid.net/'}},
+    expected: list[SiteData] = [
+      {'url': normalized_url('https://valid.com/'), 'supports_head': True, 'columns': {'url': 'https://valid.com/'}},
+      {'url': normalized_url('http://valid.net/'), 'supports_head': True, 'columns': {'url': 'http://valid.net/'}},
     ]
+    assert config.audit_subjects == expected
 
   def test_raises_on_csv_missing_url_header(self, fs: FakeFilesystem) -> None:
     """Raises a helpful error when a csv does not have the required "url" header."""

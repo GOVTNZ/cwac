@@ -2,7 +2,7 @@
 
 import logging
 import urllib.parse
-from typing import Any, TypedDict
+from typing import Any, ReadOnly, TypedDict
 
 import requests
 
@@ -113,9 +113,9 @@ def url_filter_by_header_content_type(url: str, headers: dict[Any, Any]) -> bool
 class UrlData(TypedDict, closed=True):
   """Data about a request made for a particular url."""
 
-  status_code: int
-  final_url: str
-  headers: dict[str, str]
+  status_code: ReadOnly[int]
+  final_url: ReadOnly[str]
+  headers: ReadOnly[dict[str, str]]
 
 
 def process_url_headers(config: Config, url: str, supports_head_requests: bool = True) -> UrlData:
