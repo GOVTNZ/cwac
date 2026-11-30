@@ -18,7 +18,7 @@ logger = getLogger('cwac')
 getLogger('usp').parent = logger
 
 
-class SiteData(TypedDict):
+class SiteData(TypedDict, closed=True):
   """Holds data for a site that should be crawled and audited."""
 
   url: ReadOnly[src.urls.NormalizedUrl]

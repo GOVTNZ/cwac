@@ -110,7 +110,7 @@ def url_filter_by_header_content_type(url: str, headers: dict[Any, Any]) -> bool
   return True
 
 
-class UrlData(TypedDict):
+class UrlData(TypedDict, closed=True):
   """Data about a request made for a particular url."""
 
   status_code: ReadOnly[int]

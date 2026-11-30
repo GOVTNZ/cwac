@@ -10,7 +10,7 @@ from config import Config, SiteData
 from src.browser import Browser
 
 
-class AuditKwargs(TypedDict):
+class AuditKwargs(TypedDict, closed=True):
   """Arguments that get passed to all audits."""
 
   site_data: ReadOnly[SiteData]
