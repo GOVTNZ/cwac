@@ -8,7 +8,7 @@ changed, then the focus indicator is invisible.
 
 import logging
 import time
-from typing import Any, Unpack
+from typing import Any, Unpack, override
 
 import cv2
 import numpy as np
@@ -122,6 +122,7 @@ class FocusIndicatorAudit(DefaultAudit):
 
     return self.browser.driver.find_element(By.TAG_NAME, 'body')
 
+  @override
   def run(self) -> list[dict[str, Any]] | bool:
     """Run the audit.
 
