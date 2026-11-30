@@ -32,6 +32,7 @@ class PageQueue:
     """Return the number of items in the queue."""
     return len(self.items)
 
+  @typing.override
   def __str__(self) -> str:
     """Return the queue as a string."""
     return str(self.items)

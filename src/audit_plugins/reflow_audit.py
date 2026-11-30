@@ -15,7 +15,7 @@ Disclaimer:
 """
 
 import logging
-from typing import Any, Unpack
+from typing import Any, Unpack, override
 
 from config import Config
 from src.audit_plugins.default_audit import AuditKwargs, DefaultAudit
@@ -43,6 +43,7 @@ class ReflowAudit(DefaultAudit):
         'To enable headless mode, set headless to true in config.json.'
       )
 
+  @override
   def run(self) -> list[dict[str, Any]] | bool:
     """Run the test.
 

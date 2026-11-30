@@ -6,7 +6,7 @@ This plugin uses axe-core to test a webpage.
 import hashlib
 import logging
 import sys
-from typing import Any, Unpack
+from typing import Any, Unpack, override
 
 from config import Config
 from src.audit_plugins.default_audit import AuditKwargs, DefaultAudit
@@ -136,6 +136,7 @@ class AxeCoreAudit(DefaultAudit):
 
     return expanded_results
 
+  @override
   def run(self) -> list[dict[str, Any]] | bool:
     """Run an axe-core on a specified URL.
 

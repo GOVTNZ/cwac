@@ -3,7 +3,7 @@
 import contextlib
 import logging
 import os
-from typing import Any
+from typing import Any, override
 
 import cv2
 import numpy as np
@@ -31,6 +31,7 @@ class ScreenshotAudit(DefaultAudit):
       cv2.IMREAD_COLOR,
     )
 
+  @override
   def run(self) -> list[dict[str, Any]] | bool:
     """Run the audit.
 

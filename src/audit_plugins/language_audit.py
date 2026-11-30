@@ -9,7 +9,7 @@ This file has 3 main functions:
 import logging
 import math
 import os
-from typing import Any, cast
+from typing import Any, cast, override
 
 import nltk  # type: ignore
 from bs4 import BeautifulSoup
@@ -46,6 +46,7 @@ class LanguageAudit(DefaultAudit):
   # Stores Readability.js and friends to prevent re-reading the files
   readability_js = ''
 
+  @override
   def run(self) -> list[dict[str, Any]] | bool:
     """Run the audit.
 
