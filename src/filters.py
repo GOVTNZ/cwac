@@ -175,7 +175,7 @@ def process_url_headers(config: Config, url: str, supports_head_requests: bool =
         return {'status_code': -1, 'final_url': url, 'headers': {}}
 
   return {
-    'status_code': headers.status_code,
+    'status_code': headers.status_code,  # type: ignore[possibly-undefined] # not undefined, due to loop
     'final_url': final_url,
     'headers': dict(headers.headers),
   }
