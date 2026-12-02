@@ -11,10 +11,10 @@ import math
 import os
 from typing import Any, cast, override
 
-import nltk  # type: ignore
+import nltk  # type: ignore[import-untyped]
 from bs4 import BeautifulSoup
-from nltk.corpus import cmudict  # type: ignore
-from nltk.sentiment import SentimentIntensityAnalyzer  # type: ignore
+from nltk.corpus import cmudict  # type: ignore[import-untyped]
+from nltk.sentiment import SentimentIntensityAnalyzer  # type: ignore[import-untyped]
 
 from src.audit_plugins.default_audit import DefaultAudit
 
