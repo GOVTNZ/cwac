@@ -3,7 +3,7 @@
 import json
 from collections.abc import Callable
 from pathlib import PurePath
-from typing import Any, cast
+from typing import Any, cast, override
 from unittest.mock import Mock
 
 import pytest
@@ -50,6 +50,7 @@ class FakeAudit(DefaultAudit):
 
   audit_name = ''
 
+  @override
   def run(self) -> list[dict[str, str]] | bool:
     """Report the current url, site data, ids, and browser viewport to on_run, and return what it returns."""
     return self.on_run(

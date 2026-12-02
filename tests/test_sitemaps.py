@@ -24,9 +24,11 @@ class FakeWebClient(AbstractWebClient):
     self.responses = {f'https://example.com/{path}': body for path, body in responses.items()}
     self.requested: list[str] = []
 
+  @typing.override
   def set_max_response_data_length(self, max_response_data_length: int | None) -> None:
     """Ignore the max response length, since responses are canned."""
 
+  @typing.override
   def get(self, url: str) -> AbstractWebClientResponse:
     """Return the canned response for the url, or a 404 if there is none."""
     self.requested.append(url)

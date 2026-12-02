@@ -6,7 +6,7 @@ can be customised in the config file using a CSS selector.
 """
 
 import logging
-from typing import Any, Unpack
+from typing import Any, Unpack, override
 
 from bs4 import BeautifulSoup
 
@@ -33,6 +33,7 @@ class ElementAudit(DefaultAudit):
     super().__init__(config, browser, **kwargs)
     self.target_element = self.config.audit_plugins['element_audit']['target_element_css_selector']
 
+  @override
   def run(self) -> list[dict[str, Any]] | bool:
     """Run an element detection on a specified URL.
 

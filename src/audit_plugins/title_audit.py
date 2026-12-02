@@ -4,7 +4,7 @@ This plugin records the titles of each page that is visited,
 which can be used to verify all pages have a unique title.
 """
 
-from typing import Any
+from typing import Any, override
 
 from src.audit_plugins.default_audit import DefaultAudit
 
@@ -16,6 +16,7 @@ class TitleAudit(DefaultAudit):
 
   modifies_page = False
 
+  @override
   def run(self) -> list[dict[str, Any]] | bool:
     """Run a title audit on a specified URL.
 
