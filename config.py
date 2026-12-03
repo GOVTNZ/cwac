@@ -8,7 +8,7 @@ import platform
 import re
 import threading
 from logging import INFO, FileHandler, Formatter, getLogger
-from typing import Any, TypedDict
+from typing import Any, ReadOnly, TypedDict
 from urllib import parse
 
 import src.urls
@@ -21,9 +21,9 @@ getLogger('usp').parent = logger
 class SiteData(TypedDict, closed=True):
   """Holds data for a site that should be crawled and audited."""
 
-  url: src.urls.NormalizedUrl
-  supports_head: bool
-  columns: dict[str, str]
+  url: ReadOnly[src.urls.NormalizedUrl]
+  supports_head: ReadOnly[bool]
+  columns: ReadOnly[dict[str, str]]
 
 
 class Config:
@@ -230,20 +230,20 @@ class Config:
               continue
 
             try:
-              subject = SiteData(
-                url=src.urls.normalize_url(columns['url']),
-                supports_head=True,
-                columns=columns,
-              )
+              url = src.urls.normalize_url(columns['url'])
             except ValueError:
               logger.warning('URL is not valid, skipping %s', columns['url'])
               continue
 
-            subject['columns']['url'] = subject['url']
+            columns['url'] = url
 
-            subject['supports_head'] = subject['url'] not in headless_base_urls
-
-            subjects.append(subject)
+            subjects.append(
+              SiteData(
+                url=url,
+                supports_head=url not in headless_base_urls,
+                columns=columns,
+              )
+            )
 
     all_columns = sorted(set().union(*[subject['columns'].keys() for subject in subjects]))
 
