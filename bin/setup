@@ -8,7 +8,7 @@ PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd -P)"
 cd "${PROJECT_ROOT}"
 
 # This script (attempts) to set up CWAC automatically.
-# Ensure Python 3.12+ is 'python'.
+# Ensure Python 3.15+ is 'python'.
 
 echo "Creating virtual environment..."
 python -m venv .venv

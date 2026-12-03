@@ -2,13 +2,13 @@
 
 ## Step 1: Ensure appropriate Python and NodeJS are installed
 
-CWAC is a Python app and requires Python 3.12 or later. Ensure you have an
+CWAC is a Python app and requires Python 3.15 or later. Ensure you have an
 appropriate version of Python installed and available. You can verify this by
 running:
 
 ```bash
 $ python --version
-# should return a version number 3.12 or greater
+# should return a version number 3.15 or greater
 ```
 
 CWAC also requires NodeJS for these dependencies:
