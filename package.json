@@ -15,7 +15,7 @@
     "axe-core": "4.14.1"
   },
   "devDependencies": {
-    "prettier": "^3.10.1",
+    "prettier": "^3.10.2",
     "prettier-config-ackama": "^1.2.0"
   }
 }
