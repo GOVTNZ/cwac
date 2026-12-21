@@ -56,7 +56,10 @@ configuration.
    language is not English.
 2. Extract the main readable content from the page using Mozilla's Readability
    library (the same engine used by Firefox Reader View). Tables and SVGs are
-   excluded; image alt text is included.
+   excluded; image alt text is included. Text declared as being in a language
+   other than English by a `lang` attribute on the element or one of its
+   ancestors (for example, te reo Māori text inside `<div lang="mi">`) is also
+   excluded.
 3. Skip the page if there are fewer than 10 sentences or 200 words (insufficient
    data for reliable scores).
 4. Calculate the **Flesch-Kincaid Grade Level** (FKGL): a score estimating the
