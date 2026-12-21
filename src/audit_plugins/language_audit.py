@@ -12,7 +12,7 @@ import os
 from typing import Any, cast, override
 
 import nltk  # type: ignore[import-untyped]
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 from nltk.corpus import cmudict  # type: ignore[import-untyped]
 from nltk.sentiment import SentimentIntensityAnalyzer  # type: ignore[import-untyped]
 
@@ -217,12 +217,42 @@ class LanguageAudit(DefaultAudit):
     flat_output = ''
 
     for element in soup.find_all(accepted_elements):
+      # Skip text that is declared as being in a language other than English
+      # by a lang attribute on the element or one of its ancestors
+      element_lang = self.__get_element_lang(element)
+      if element_lang is not None and element_lang != 'en' and not element_lang.startswith('en-'):
+        continue
+
       flat_output += self.sentence_ify(element.text) + ' '
 
     # Add the title
     flat_output = self.sentence_ify(content[0]) + ' ' + flat_output
 
     return str(flat_output)
+
+  def __get_element_lang(self, element: Tag) -> str | None:
+    """Get the language that applies to an element.
+
+    This is the value of the lang attribute on the element itself or, if it
+    does not have one, on the nearest ancestor element that declares one.
+
+    Args:
+        element (Tag): the element to get the language of
+
+    Returns:
+        str | None: the lower-cased language code, or None if neither the
+            element nor any of its ancestors declare a language
+    """
+    current: Tag | None = element
+
+    while isinstance(current, Tag):
+      lang = current.get('lang')
+      if lang:
+        return str(lang).lower()
+
+      current = current.parent
+
+    return None
 
   def __get_document_lang(self) -> str:
     return cast(str, self.browser.evaluate('document.documentElement.lang')).lower()
